@@ -3,7 +3,8 @@ import ballerina/log;
 import ballerina/mcp.v2 as mcpv2;
 
 final http:Client apiClient = check new ("https://virtserver.swaggerhub.com/Keralty1/coverage-api/V.1.0.2");
-listener mcpv2:StreamableHttpListener mcpListener = new (listenTo = 9091);
+listener mcpv2:StreamableHttpListener mcpCoverageListener = new (listenTo = 9091);
+
 
 @mcpv2:StreamableHttpServiceConfig {
     info: {
@@ -11,7 +12,7 @@ listener mcpv2:StreamableHttpListener mcpListener = new (listenTo = 9091);
         version: "\"V.1.0.2\""
     }
 }
-service mcpv2:StreamableHttpService /mcp on mcpListener {
+service mcpv2:StreamableHttpService /mcp on mcpCoverageListener {
 
     # consultarEncabezadoCovertura
     #
